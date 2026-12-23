@@ -1,10 +1,54 @@
-import { FiPlay, FiCalendar, FiUser, FiX, FiDownload, FiFileText, FiExternalLink } from "react-icons/fi";
+import { FiPlay, FiCalendar, FiUser, FiX, FiDownload, FiFileText, FiExternalLink, FiHelpCircle, FiChevronDown, FiMic } from "react-icons/fi";
 import { useState } from "react";
 import podcastVideo from "../../assets/images/podcast1.mp4";
 import podcasimg1 from "../../assets/images/tsg.png";
 
+const performanceMeasurementQuestions = [
+  "In portfolio management, how does Python help in performance attribution?",
+  "I am located in Barbados and work in asset management, and I'm keen to take the CIPM exam, but it is not offered in my region. Would it be possible to make it available here so I can complete the exam and attain the designation?",
+  "Can all the host and guest speakers share what makes a good CFA or finance professional and, if they were starting CFA Level I today knowing everything they know now, what would they do differently to become better?",
+  "Could you speak on any experience and insights you have on performance measurement in emerging and frontier markets?",
+  "Is being a CFA charterholder enough to enter performance measurement?",
+  "As investment firms increasingly adopt AI and automation tools, how do you see the responsibilities of performance measurement analysts evolving over the next few years?",
+  "How is AI changing the sector and what challenges does it face?",
+  "At which CFA level did the program really bolster your prospects and set you apart from your peers? How did you leverage that in your roles?",
+  "What technical skills are most valuable for someone entering performance measurement?",
+  "I'm a biochemistry PhD and CFA Level II candidate aiming for biotech equity research. How much does performance measurement matter on the research side, and what skills should I have to join the equity research area?",
+  "For someone starting their career in investment operations or performance reporting, what skills and experiences would you recommend developing before transitioning into a more investment-focused role?",
+  "What support, resources, mentorship, or practical opportunities are available through the CFA community for a CFA charterholder and CIPM designation holder in Nigeria who wants to develop hands-on investment performance measurement experience and ultimately start a performance measurement firm?",
+  "What does it look like doing the CIPM?",
+  "What systems would you recommend when building attribution reports?",
+  "How does one move into performance evaluation from a CA/CPA background, and how beneficial would it be?",
+  "With the rapid growth of AI and automation, how do you think the finance industry will change over the next 5–10 years, and what skills should students develop today to build a successful career in this evolving industry?",
+  "Beyond understanding GIPS standards and performance attribution, what technical skills differentiate exceptional performance measurement analysts? For example, how important are financial modeling, SQL, Python, and data visualization?",
+  "When reporting performance of externally managed investments, should one deduct both management and custodian fees or just management fees to calculate net return? If both are deducted, does it not give a wrong impression of the manager's net return, as they are not the ones that charge custodian fees?",
+  "How do you leverage AI to optimize your performance measurement tasks?",
+  "Do asset managers use performance information as an input to decision making, or is your role more isolated so that managers can fully flesh out ideas?",
+  "How important is coding (e.g., Python or SQL) to a successful career in performance measurement? Can someone without it expect to hit a glass ceiling fairly early?",
+  "What programs are important to learn besides Excel?",
+  "What major trends (aside from AI) will have the most material impact on performance measurement and the investment industry at large within the next 5+ years?",
+  "How do you see artificial intelligence and data analytics transforming performance measurement in the coming years?",
+  "How can performance measurement analysts ensure that performance attribution reflects genuine investment decisions rather than simply favorable market conditions?",
+  "How can performance measurement analysts move beyond producing performance reports and become more influential in investment decision making and strategic discussions with portfolio managers and CIOs?",
+];
+
+const newPodcasts = [
+  {
+    id: "pm-career-qa",
+    subject: "Performance Measurement Careers, CIPM & AI: Audience Q&A",
+    description:
+      "A live-audience question report from the CFA Institute performance measurement session. Topics include breaking into performance measurement, the CIPM designation, Python, SQL and attribution systems, GIPS standards, emerging and frontier markets, and how AI and automation will reshape the role.",
+    recordingUrl:
+      "https://cfainstitute-org.zoom.us/rec/share/iu1Mw5aQK0d1Fbp2Eye1ExjPXg978XXSnAm9tns0EcyI90bzBqjzQ1CGh3tfR2M.JJm5IT4yMd3BTwqF?startTime=1795021124000",
+    source: "CFA Institute",
+    date: "Nov 2026",
+    questions: performanceMeasurementQuestions,
+  },
+];
+
 const InsightsFeed = () => {
   const [videoOpen, setVideoOpen] = useState(false);
+  const [openQuestions, setOpenQuestions] = useState({});
 
   const insightsData = [
     {
@@ -118,6 +162,62 @@ const InsightsFeed = () => {
           </div>
         </div>
       )}
+
+      {/* New Podcast / Recording Episodes */}
+      {newPodcasts.map((ep) => {
+        const isOpen = !!openQuestions[ep.id];
+        return (
+          <div
+            key={ep.id}
+            className="bg-gradient-to-br from-[#000E24] to-[#0a1f3d] rounded-2xl shadow-xl border border-white/5 p-6 sm:p-8 text-white"
+          >
+            <div className="flex items-center gap-2.5 flex-wrap mb-3">
+              
+              <span className="inline-flex items-center gap-1.5 text-xs text-gray-400">
+                <FiCalendar /> {ep.date} • {ep.source}
+              </span>
+            </div>
+
+            <h2 className="text-xl sm:text-2xl font-bold mb-3 leading-snug">{ep.subject}</h2>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{ep.description}</p>
+
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
+              <a
+                href={ep.recordingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white font-bold text-sm shadow transition-all duration-200 active:scale-95"
+                aria-label={`Watch recording: ${ep.subject} (opens in a new tab)`}
+              >
+                <FiPlay size={16} />
+                <span>Watch Recording</span>
+              </a>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`${ep.id}-questions`}
+                onClick={() => setOpenQuestions((prev) => ({ ...prev, [ep.id]: !prev[ep.id] }))}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-white/20 hover:border-white/40 text-white font-semibold text-sm transition-colors focus-visible:ring-2 focus-visible:ring-[#d97706]"
+              >
+                <FiHelpCircle size={16} />
+                <span>Audience Questions ({ep.questions.length})</span>
+                <FiChevronDown className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
+              </button>
+            </div>
+
+            {isOpen && (
+              <ol
+                id={`${ep.id}-questions`}
+                className="mt-6 space-y-3 list-decimal list-inside text-sm sm:text-base text-gray-200 leading-relaxed border-t border-white/10 pt-5"
+              >
+                {ep.questions.map((q, i) => (
+                  <li key={i} className="pl-1">{q}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        );
+      })}
 
       {/* Dedicated Downloadable Resources Section */}
       <div className="mt-8">
